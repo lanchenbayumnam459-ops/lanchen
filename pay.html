@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay | Daniel Boosting Services</title>
+<style>
+  body { margin:0; padding:32px 16px; font:1rem/1.5 system-ui,sans-serif; text-align:center; color:#fff; background:#0d1030; }
+  main { max-width:360px; margin:auto; }
+  h1 { color:#ffb627; font-size:1.5rem; }
+  #qr { background:#fff; padding:16px; border-radius:14px; width:240px; margin:20px auto; }
+  .amt { font-size:2.5rem; font-weight:700; color:#ffb627; margin:0; }
+  a.button { display:inline-block; background:#ffb627; color:#0d1030; padding:12px 22px; border-radius:6px; font-weight:600; text-decoration:none; }
+  a { color:#ffb627; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Daniel Boosting Services</h1>
+  <p id="info"></p>
+  <p class="amt" id="amt"></p>
+  <div id="qr"></div>
+  <p>Scan with GPay or any UPI app</p>
+  <p><a class="button" id="open">Open UPI app</a></p>
+  <p>UPI ID: laishramdaniel459@oksbi<br>Check the name shows <strong>Laishram Daniel</strong> before paying.</p>
+  <p>After paying, email your payment screenshot and order number.</p>
+  <p><a href="index.html">Back to site</a></p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const amount = parseInt(q.get('amt'), 10);
+  const order = (q.get('order') || '').replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  const info = document.getElementById('info');
+  if (amount > 0 && amount <= 100000 && order) {
+    info.textContent = `${(q.get('rank') || '').slice(0, 60)} · Order ${order}`;
+    document.getElementById('amt').textContent = '₹' + amount;
+    const upi = 'upi://pay?pa=laishramdaniel459@oksbi&pn=' + encodeURIComponent('Laishram Daniel') +
+      `&am=${amount}&cu=INR&tn=${encodeURIComponent('Boost order ' + order)}`;
+    document.getElementById('open').href = upi;
+    new QRCode(document.getElementById('qr'), { text: upi, width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M });
+  } else {
+    info.textContent = 'No order found. Go back and pick a rank.';
+    document.getElementById('qr').hidden = document.getElementById('open').hidden = true;
+  }
+</script>
+</body>
+</html>
